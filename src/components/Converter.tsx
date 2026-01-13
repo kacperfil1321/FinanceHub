@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { fetchCurrencies } from '../services/nbpService';
 import type { CurrencyRate } from '../types';
+import { ArrowLeftRight } from 'lucide-react';
 
 const Converter: React.FC = () => {
     const [amount, setAmount] = useState<number>(1);
@@ -41,6 +42,11 @@ const Converter: React.FC = () => {
         setResult(finalValue);
     };
 
+    const handleSwap = () => {
+        setFromCurrency(toCurrency);
+        setToCurrency(fromCurrency);
+    };
+
     const formatValue = (val: number) => {
         const parts = val.toFixed(2).split('.');
         parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, " ");
@@ -69,8 +75,8 @@ const Converter: React.FC = () => {
                     />
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
-                    <div>
+                <div style={{ display: 'flex', alignItems: 'end', gap: '1rem' }}>
+                    <div style={{ flex: 1 }}>
                         <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-secondary)' }}>Z</label>
                         <select
                             value={fromCurrency}
@@ -89,7 +95,27 @@ const Converter: React.FC = () => {
                             ))}
                         </select>
                     </div>
-                    <div>
+
+                    <button
+                        onClick={handleSwap}
+                        style={{
+                            padding: '0.8rem',
+                            borderRadius: '50%',
+                            background: 'var(--card-bg)',
+                            border: '1px solid #334155',
+                            color: 'var(--text-primary)',
+                            cursor: 'pointer',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            marginBottom: '2px' // Align roughly with inputs
+                        }}
+                        title="Zamień waluty"
+                    >
+                        <ArrowLeftRight size={20} />
+                    </button>
+
+                    <div style={{ flex: 1 }}>
                         <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-secondary)' }}>Na</label>
                         <select
                             value={toCurrency}
