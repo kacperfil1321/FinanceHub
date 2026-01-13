@@ -1,0 +1,6 @@
+Stwórz aplikację o nazwie FinanceHub, która będzie miała następujące funkcjonalności:
+- sprawdzanie aktualnych kursów walut pobierane z API
+- sprawdzanie historii kursów walut pobierane z API
+- przeliczanie kwoty z jednej waluty na drugą
+- aktualne kursy walut są pobierane co 5 minut
+- aktualne kursy (złoto, srebro, BTC, ETH) są pobierane co 5 minut
